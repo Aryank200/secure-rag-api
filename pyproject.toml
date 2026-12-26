@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "secure-rag-api"
+version = "0.1.0"
+description = "A small RAG API where access control, PII redaction and injection defences are in the code, not the prompt"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Aryan Kirange" }]
+dependencies = ["fastapi>=0.115", "uvicorn>=0.30", "pyjwt>=2.9", "httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Repository = "https://github.com/Aryank200/secure-rag-api"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/secure_rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
